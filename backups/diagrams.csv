@@ -6,3 +6,10 @@ id,hospital_id,name,file,sort_order
 5,3,"Floor 1",map-southend-floor1.jpg,4
 6,3,"Floor 2",map-southend-floor2.jpg,5
 7,1,Site,map-basildon-site.jpg,1
+8,8,Site,map-addenbrookes-site.jpg,1
+9,7,"Outpatients L1",map-addenbrookes-op-level1.jpg,4
+10,7,"Outpatients L4–5",map-addenbrookes-op-level4-5.jpg,6
+11,7,"Level 2",map-addenbrookes-level2.jpg,2
+12,7,Entrances,map-addenbrookes-entrances.jpg,3
+13,7,"Outpatients L3",map-addenbrookes-op-level3.jpg,5
+14,7,Site,map-addenbrookes-site.jpg,1
