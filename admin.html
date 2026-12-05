@@ -238,6 +238,18 @@
       return { lat, lng };
     }
 
+    /* "Go via" points: up to 3 coordinates separated by | */
+    function readVia(text) {
+      const parts = String(text || "").split("|").map(t => t.trim()).filter(Boolean);
+      if (!parts.length) return null;
+      if (parts.length > 3) throw new Error("Go via: up to 3 points.");
+      return parts.map(t => {
+        const c = parseCoordinates(t);
+        if (!c) throw new Error("Go via points must look like 51.5009182, -0.0891124 (UK only).");
+        return `${c.lat},${c.lng}`;
+      }).join(" | ");
+    }
+
     /* ---------- Data ---------- */
 
     async function loadAll() {
@@ -1289,6 +1301,9 @@
         <div class="field"><label for="f-driver">Driver notes</label>
           <textarea id="f-driver" name="driver_notes">${escapeHtml(p ? p.driver_notes : "")}</textarea>
           <div class="field__hint">Use | to start a new line. Start with **WARNING** for the amber box.</div></div>
+        <div class="field"><label for="f-via">Go via (optional)</label>
+          <input id="f-via" name="via_points" value="${escapeHtml(p ? p.via_points : "")}" placeholder="51.5009182, -0.0891124" aria-describedby="via-hint">
+          <div class="field__hint" id="via-hint">Navigate routes through these points first, to keep crews off roads they can't use. Separate up to 3 points with |. Google Maps shows each as a stop – tap to continue.</div></div>
         <div class="field"><label for="f-approach">Preferred approach (optional)</label>
           <input id="f-approach" name="preferred_approach" value="${escapeHtml(p ? p.preferred_approach : "")}" placeholder="e.g. From the A13 or A127"></div>
         <div class="field">
@@ -1367,6 +1382,7 @@
           longitude: c.lng,
           driver_notes: blankToNull(get("driver_notes")),
           preferred_approach: blankToNull(get("preferred_approach")),
+          via_points: readVia(get("via_points")),
           active
         };
         if (!f.elements.hospital_id.disabled) row.hospital_id = Number(get("hospital_id"));
@@ -1402,7 +1418,10 @@
       if (action.dataset.action === "check") {
         const c = parseCoordinates(coordsInput.value);
         if (!c) { $("formError").textContent = "Enter coordinates first."; return; }
-        window.open(`https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}&travelmode=driving`, "_blank", "noopener");
+        let via = "";
+        try { via = readVia($("f-via") ? $("f-via").value : ""); } catch (e) { $("formError").textContent = e.message; return; }
+        const stops = via ? `&waypoints=${encodeURIComponent(via.replace(/ /g, ""))}` : "";
+        window.open(`https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}${stops}&travelmode=driving`, "_blank", "noopener");
       }
 
       if (action.dataset.action === "locate") {
