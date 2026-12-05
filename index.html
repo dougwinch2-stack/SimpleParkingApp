@@ -271,6 +271,8 @@
         .join("<br>");
     }
 
+    /* Map shows the spot. Where the spot has "go via" points, Map shows the same route as
+       Navigate instead, so crews never get a route down the roads they should avoid. */
     function mapUrl(c) {
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.latitude},${c.longitude}`)}`;
     }
@@ -498,7 +500,7 @@
       ].join("");
 
       const parkingActions = hasParking
-        ? `<a class="btn btn--secondary" href="${escapeHtml(mapUrl(item.coordinates))}" target="_blank" rel="noopener" data-track="map">${PIN_ICON}Map</a>
+        ? `<a class="btn btn--secondary" href="${escapeHtml(item.viaPoints ? navigationUrl(item.coordinates, item.viaPoints) : mapUrl(item.coordinates))}" target="_blank" rel="noopener" data-track="map">${PIN_ICON}Map</a>
            <a class="btn btn--go" href="${escapeHtml(navigationUrl(item.coordinates, item.viaPoints))}" target="_blank" rel="noopener" data-track="navigate">${NAV_ICON}Navigate</a>`
         : "";
 
