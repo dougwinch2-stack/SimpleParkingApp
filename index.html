@@ -277,6 +277,15 @@
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.latitude},${c.longitude}`)}`;
     }
 
+    /* Spots with "go via" points: the driver notes start by telling crews to use Navigate */
+    const NAVIGATE_TIP = "Tap Navigate (or Map) and follow the route – it avoids the difficult roads";
+    function withNavigateTip(notes, via) {
+      if (!via) return notes;
+      const m = notes.match(/^\*\*\s*WARNING\s*\*\*\s*/i);
+      if (m) return `${m[0]}${NAVIGATE_TIP}|${notes.slice(m[0].length)}`;
+      return notes ? `${NAVIGATE_TIP}|${notes}` : NAVIGATE_TIP;
+    }
+
     /* Navigate: optional "go via" points (stored as "lat,lng | lat,lng") become Google Maps stops,
        so the route avoids roads crews can't use. Google allows up to 3 on phones. */
     function navigationUrl(c, via) {
@@ -779,7 +788,7 @@
           notes: normalise(row.notes),
           parkingLocation: normalise(row.parking_location),
           preferredApproach: normalise(row.preferred_approach),
-          driverNotes: normalise(row.driver_notes),
+          driverNotes: withNavigateTip(normalise(row.driver_notes), normalise(row.via_points)),
           viaPoints: normalise(row.via_points),
           coordinates: row.latitude != null && row.longitude != null
             ? { latitude: Number(row.latitude), longitude: Number(row.longitude) }
