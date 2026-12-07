@@ -1,47 +1,49 @@
-id,hospital_id,name,latitude,longitude,driver_notes,preferred_approach,active,created_at
-1,1,RENAL,51.559212,0.452781,,,t,"2026-10-11 12:00:42.743524+00"
-2,1,OUTPATIENTS,51.558180,0.450663,,,t,"2026-10-11 12:00:42.743524+00"
-3,1,"JUBILEE ENTRANCE",51.556922,0.451997,,,t,"2026-10-11 12:00:42.743524+00"
-4,1,"CTC - FRONT",51.557045,0.452337,,,t,"2026-10-11 12:00:42.743524+00"
-5,1,"CTC - BACK",51.556590,0.452468,,,t,"2026-10-11 12:00:42.743524+00"
-6,1,"MENTAL HEALTH - FRONT",51.557065,0.450527,,,t,"2026-10-11 12:00:42.743524+00"
-7,1,"MENTAL HEALTH - BACK",51.556741,0.451309,,,t,"2026-10-11 12:00:42.743524+00"
-8,1,"A & E",51.558601,0.451255,,,t,"2026-10-11 12:00:42.743524+00"
-9,1,NURSERY,51.557697,0.455518,,,t,"2026-10-11 12:00:42.743524+00"
-10,1,"DAY SURGERY",51.557518,0.452253,,,t,"2026-10-11 12:00:42.743524+00"
-11,1,ENDOSCOPY,51.558453,0.451058,,,t,"2026-10-11 12:00:42.743524+00"
-12,4,BASILDON,51.561464,0.451921,,,t,"2026-10-11 12:00:42.743524+00"
-13,4,"THURROCK (DUNTON)",51.547655,0.405826,"**WARNING** Not suitable via Langdon Hills / Laindon Road lanes – narrow and bumpy | From Basildon: join the A13 or A127 first, then follow sat nav | Sat nav will try to send you through the lanes until you are on the main road",,t,"2026-10-11 12:00:42.743524+00"
-14,3,"CARLINGFORD ENTRANCE",51.554627,0.690533,,,t,"2026-10-11 12:00:42.743524+00"
-15,3,"PET CT SCANNER",51.554301,0.690223,"**WARNING** Located in Car Park F – off Prittlewell Chase|No access from Carlingford Drive / Hillborough Road - Chemo / Dialysis (Renal)",,t,"2026-10-11 12:00:42.743524+00"
-16,3,"CARDIGAN ENTRANCE",51.554172,0.686205,,,t,"2026-10-11 12:00:42.743524+00"
-17,3,"PRITTLEWELL ENTRANCE",51.553771,0.687720,"OLD MAIN ENTRANCE",,t,"2026-10-11 12:00:42.743524+00"
-18,3,"TOWER BLOCK ENTRANCE",51.553622,0.689443,,,t,"2026-10-11 12:00:42.743524+00"
-19,3,RADIOTHERAPY,51.554438,0.687456,,,t,"2026-10-11 12:00:42.743524+00"
-20,3,"EYE UNIT",51.554939,0.688601,,,t,"2026-10-11 12:00:42.743524+00"
-21,2,"Zone-A - Main Entrance & Outpatients",51.773486,0.467352,"Good for most wards / rooms in Zone-A - some are closer to Zone-E and these will show that",,t,"2026-10-11 12:00:42.743524+00"
-22,2,"Zone-B - Back Door",51.774049,0.463927,"Good for most wards / rooms in Zone-B and in Zone-C - some are closer to other entrances and these will show that",,t,"2026-10-11 12:00:42.743524+00"
-23,2,"Zone-C - Back Door",51.774049,0.463927,"Good for most wards / rooms in Zone-C and in Zone-B - some are closer to other entrances and these will show that",,t,"2026-10-11 12:00:42.743524+00"
-24,2,"Zone-D - East Entrance",51.774632,0.467356,"Not sure of best parking place for Zone-D so use Zone-E for now as it's not awful",,t,"2026-10-11 12:00:42.743524+00"
-25,2,"Zone-E - East Entrance",51.774632,0.467356,"Use for Zone-E and currently also for Zone-D where indicated",,t,"2026-10-11 12:00:42.743524+00"
-26,3,"HILLBOROUGH ENTRANCE",51.554372,0.688707,,,t,"2026-10-11 12:00:42.743524+00"
-27,2,"A&E Ramp - Level 2",51.773260,0.466369,"Ambulance Parking on Left - Opposite A&E | Use right hand door for Zone-A wards",,t,"2026-10-11 12:00:42.743524+00"
-28,5,"EYE CLINIC - TYLERS RIDE",51.644562,0.621510,,,t,"2026-10-27 12:41:47.437012+00"
-29,6,"JOHN TALLACK CENTRE",51.495949,0.335677,,,t,"2026-11-17 21:00:38.288068+00"
-30,6,CDC,51.496507,0.336090,,,t,"2026-11-17 21:00:38.288068+00"
-31,6,"JUBILEE UNIT",51.496760,0.335450,,,t,"2026-11-17 21:00:38.288068+00"
-32,6,"GIFFORD HOUSE",51.496231,0.335278,,,t,"2026-11-17 21:00:38.288068+00"
-33,6,"MEADOWVIEW UNIT",51.496924,0.335537,,,t,"2026-11-17 21:00:38.288068+00"
-34,6,"MAYFIELD UNIT",51.497059,0.336349,,,t,"2026-11-17 21:00:38.288068+00"
-47,7,"TREATMENT CENTRE (ATC)",52.174480,0.137728,"2 ambulance bays on Keith Day Road, east side of the Treatment Centre (CB2 0SL) – either is fine",,t,"2026-11-25 22:58:33.016259+00"
-48,7,"MAIN OUTPATIENTS ENTRANCE",52.175663,0.142994,,,t,"2026-11-25 22:58:33.016259+00"
-49,7,"DIALYSIS CENTRE",52.175531,0.140133,,,t,"2026-11-25 22:58:33.016259+00"
-50,7,"S BLOCK",52.175406,0.139187,"On Keith Day Road",,t,"2026-11-25 22:58:33.016259+00"
-51,7,"ACORN HOUSE",52.175854,0.138767,"Off Adrian Way, near Abington House (CB2 0SA)",,t,"2026-11-25 22:58:33.016259+00"
-52,8,"MAIN ENTRANCE",52.173038,0.136250,,,t,"2026-11-25 22:58:33.016259+00"
-58,7,"MAIN HOSPITAL ENTRANCE",52.175155,0.140441,,,t,"2026-11-26 00:23:51.671607+00"
-59,7,"EYE UNIT DOOR",52.175792,0.144107,"Door signed ""Cambridge Eye Unit"" – stop here if there is room, otherwise park at Main Outpatients and walk round",,t,"2026-11-26 00:23:51.671607+00"
-60,7,"ONCOLOGY & HAEMATOLOGY",52.174659,0.143056,,,t,"2026-11-26 00:23:51.671607+00"
-61,7,"ROSIE & BREAST UNIT",52.173216,0.139587,,,t,"2026-11-26 00:23:51.671607+00"
-62,7,"T & U WARDS",52.174841,0.138554,,,t,"2026-11-26 00:23:51.671607+00"
-63,7,"P & Q WARDS (SURGICAL HUB)",52.172480,0.138958,,,t,"2026-11-26 00:23:51.671607+00"
+id,hospital_id,name,latitude,longitude,driver_notes,preferred_approach,active,created_at,via_points
+1,1,RENAL,51.559212,0.452781,,,t,"2026-10-11 12:00:42.743524+00",
+2,1,OUTPATIENTS,51.558180,0.450663,,,t,"2026-10-11 12:00:42.743524+00",
+3,1,"JUBILEE ENTRANCE",51.556922,0.451997,,,t,"2026-10-11 12:00:42.743524+00",
+4,1,"CTC - FRONT",51.557045,0.452337,,,t,"2026-10-11 12:00:42.743524+00",
+5,1,"CTC - BACK",51.556590,0.452468,,,t,"2026-10-11 12:00:42.743524+00",
+6,1,"MENTAL HEALTH - FRONT",51.557065,0.450527,,,t,"2026-10-11 12:00:42.743524+00",
+7,1,"MENTAL HEALTH - BACK",51.556741,0.451309,,,t,"2026-10-11 12:00:42.743524+00",
+8,1,"A & E",51.558601,0.451255,,,t,"2026-10-11 12:00:42.743524+00",
+9,1,NURSERY,51.557697,0.455518,,,t,"2026-10-11 12:00:42.743524+00",
+10,1,"DAY SURGERY",51.557518,0.452253,,,t,"2026-10-11 12:00:42.743524+00",
+11,1,ENDOSCOPY,51.558453,0.451058,,,t,"2026-10-11 12:00:42.743524+00",
+12,4,BASILDON,51.561464,0.451921,,,t,"2026-10-11 12:00:42.743524+00",
+13,4,"THURROCK (DUNTON)",51.547655,0.405826,"**WARNING** Not suitable via Langdon Hills / Laindon Road lanes – narrow and bumpy | From Basildon: join the A13 or A127 first, then follow sat nav | Sat nav will try to send you through the lanes until you are on the main road",,t,"2026-10-11 12:00:42.743524+00",
+14,3,"CARLINGFORD ENTRANCE",51.554627,0.690533,,,t,"2026-10-11 12:00:42.743524+00",
+15,3,"PET CT SCANNER",51.554301,0.690223,"**WARNING** Located in Car Park F – off Prittlewell Chase|No access from Carlingford Drive / Hillborough Road - Chemo / Dialysis (Renal)",,t,"2026-10-11 12:00:42.743524+00","51.5532867,0.6900445"
+16,3,"CARDIGAN ENTRANCE",51.554172,0.686205,,,t,"2026-10-11 12:00:42.743524+00",
+17,3,"PRITTLEWELL ENTRANCE",51.553771,0.687720,"OLD MAIN ENTRANCE",,t,"2026-10-11 12:00:42.743524+00",
+18,3,"TOWER BLOCK ENTRANCE",51.553622,0.689443,,,t,"2026-10-11 12:00:42.743524+00",
+19,3,RADIOTHERAPY,51.554438,0.687456,,,t,"2026-10-11 12:00:42.743524+00",
+20,3,"EYE UNIT",51.554939,0.688601,,,t,"2026-10-11 12:00:42.743524+00",
+21,2,"Zone-A - Main Entrance & Outpatients",51.773486,0.467352,"Good for most wards / rooms in Zone-A - some are closer to Zone-E and these will show that",,t,"2026-10-11 12:00:42.743524+00",
+22,2,"Zone-B - Back Door",51.774049,0.463927,"Good for most wards / rooms in Zone-B and in Zone-C - some are closer to other entrances and these will show that",,t,"2026-10-11 12:00:42.743524+00",
+23,2,"Zone-C - Back Door",51.774049,0.463927,"Good for most wards / rooms in Zone-C and in Zone-B - some are closer to other entrances and these will show that",,t,"2026-10-11 12:00:42.743524+00",
+24,2,"Zone-D - East Entrance",51.774632,0.467356,"Not sure of best parking place for Zone-D so use Zone-E for now as it's not awful",,t,"2026-10-11 12:00:42.743524+00",
+25,2,"Zone-E - East Entrance",51.774632,0.467356,"Use for Zone-E and currently also for Zone-D where indicated",,t,"2026-10-11 12:00:42.743524+00",
+26,3,"HILLBOROUGH ENTRANCE",51.554372,0.688707,,,t,"2026-10-11 12:00:42.743524+00",
+27,2,"A&E Ramp - Level 2",51.773260,0.466369,"Ambulance Parking on Left - Opposite A&E | Use right hand door for Zone-A wards",,t,"2026-10-11 12:00:42.743524+00",
+28,5,"EYE CLINIC - TYLERS RIDE",51.644562,0.621510,,,t,"2026-10-27 12:41:47.437012+00",
+29,6,"JOHN TALLACK CENTRE",51.495949,0.335677,,,t,"2026-11-17 21:00:38.288068+00",
+30,6,CDC,51.496507,0.336090,,,t,"2026-11-17 21:00:38.288068+00",
+31,6,"JUBILEE UNIT",51.496760,0.335450,,,t,"2026-11-17 21:00:38.288068+00",
+32,6,"GIFFORD HOUSE",51.496231,0.335278,,,t,"2026-11-17 21:00:38.288068+00",
+33,6,"MEADOWVIEW UNIT",51.496924,0.335537,,,t,"2026-11-17 21:00:38.288068+00",
+34,6,"MAYFIELD UNIT",51.497059,0.336349,,,t,"2026-11-17 21:00:38.288068+00",
+47,7,"TREATMENT CENTRE (ATC)",52.174480,0.137728,"2 ambulance bays on Keith Day Road, east side of the Treatment Centre (CB2 0SL) – either is fine",,t,"2026-11-25 22:58:33.016259+00",
+48,7,"MAIN OUTPATIENTS ENTRANCE",52.175663,0.142994,,,t,"2026-11-25 22:58:33.016259+00",
+49,7,"DIALYSIS CENTRE",52.175531,0.140133,,,t,"2026-11-25 22:58:33.016259+00",
+50,7,"S BLOCK",52.175406,0.139187,"On Keith Day Road",,t,"2026-11-25 22:58:33.016259+00",
+51,7,"ACORN HOUSE",52.175854,0.138767,"Off Adrian Way, near Abington House (CB2 0SA)",,t,"2026-11-25 22:58:33.016259+00",
+52,8,"MAIN ENTRANCE",52.173038,0.136250,,,t,"2026-11-25 22:58:33.016259+00",
+58,7,"MAIN HOSPITAL ENTRANCE",52.175155,0.140441,,,t,"2026-11-26 00:23:51.671607+00",
+59,7,"EYE UNIT DOOR",52.175792,0.144107,"Door signed ""Cambridge Eye Unit"" – stop here if there is room, otherwise park at Main Outpatients and walk round",,t,"2026-11-26 00:23:51.671607+00",
+60,7,"ONCOLOGY & HAEMATOLOGY",52.174659,0.143056,,,t,"2026-11-26 00:23:51.671607+00",
+61,7,"ROSIE & BREAST UNIT",52.173216,0.139587,,,t,"2026-11-26 00:23:51.671607+00",
+62,7,"T & U WARDS",52.174841,0.138554,,,t,"2026-11-26 00:23:51.671607+00",
+63,7,"P & Q WARDS (SURGICAL HUB)",52.172480,0.138958,,,t,"2026-11-26 00:23:51.671607+00",
+65,3,"ACTIVE HOME SUITE (TO CONFIRM)",51.553622,0.689443,"**WARNING** Location to be confirmed – Windsor ward (Floor 6, Tower Block) or Floor 2, Prittlewell Building? If you know, please tell us using the speech-bubble button on this card",,t,"2026-12-01 13:37:36.922082+00",
+66,9,"MAIN ENTRANCE (GREAT MAZE POND)",51.503174,-0.087479,"**WARNING** Do not use Talbot Yard, Beak Alley or Collingwood Street – not enough room for a big ambulance | Drop-off bays at the main entrance, off Great Maze Pond (SE1 9RT) | Congestion Charge zone",,t,"2026-12-05 21:21:14.576443+00","51.5009182,-0.0891124"
