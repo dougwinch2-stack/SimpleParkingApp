@@ -1,11 +1,12 @@
-# Weekly backup of the ward and parking data into this GitHub repository.
-# Saves each table as a spreadsheet file (CSV) in the "backups" folder.
+# Daily backup of the ward and parking data into this GitHub repository.
+# Saves each table as a spreadsheet file (CSV) in the "backups" folder,
+# replacing yesterday's copy (only the latest is kept in the folder).
 # It only saves when something has changed.
-name: Weekly data backup
+name: Daily data backup
 
 on:
   schedule:
-    - cron: "41 5 * * 1"     # every Monday morning
+    - cron: "17 2 * * *"     # every night, about 2am
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
@@ -33,8 +34,8 @@ jobs:
 
       - name: Save to GitHub
         run: |
-          git config user.name "Weekly backup"
+          git config user.name "Daily backup"
           git config user.email "actions@users.noreply.github.com"
           git add backups
-          git commit -m "Weekly data backup" || echo "Nothing changed"
+          git commit -m "Daily data backup" || echo "Nothing changed"
           git push
