@@ -556,7 +556,10 @@
         const exact = words.map(w => wordScore(w, nameText, allText, [], false));
         const anchored = exact.some(x => x >= 2);
         const scores = words.map((w, i) => exact[i] || wordScore(w, nameText, allText, cardWords, anchored));
-        if (scores.every(x => x > 0)) return { item, ok: true, score: scores.reduce((a, b) => a + b, 0) };
+        // Same as the app: a short word (3 letters or fewer) can be skipped if two longer words matched
+        const longHits = words.filter((w, i) => w.length >= 4 && scores[i] > 0).length;
+        if (scores.every((x, i) => x > 0 || (words[i].length <= 3 && longHits >= 2)))
+          return { item, ok: true, score: scores.reduce((a, b) => a + b, 0) };
         // Or the words run together: "cardio thracice" ≈ "cardiothoracic"
         const joined = words.join("");
         if (words.length > 1 && fuzzyHit(joined, cardWords)) return { item, ok: true, score: words.length };
