@@ -535,15 +535,27 @@
       return fuzzyHit(word, cardWords, anchored) ? 1 : 0;
     }
 
+    // True if a and b are the same apart from two letters next to each other swapped round
+    function swappedPair(a, b) {
+      if (a.length !== b.length || a === b) return false;
+      let i = 0;
+      while (a[i] === b[i]) i++;
+      return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+    }
+
     // A small spelling slip, against a whole word or the start of a longer one ("cardio thra…")
     // "anchored": another typed word matched exactly, so a slip in the first letter is allowed too.
     // On its own, a word must start with the right letter ("radiology" must not find "cardiology").
     function fuzzyHit(word, cardWords, anchored = false) {
-      if (word.length < 6) return false;                  // short words must be spelt right
+      if (word.length < 6) {                              // short words: only two letters swapped round ("cheom" → "chemo")
+        if (word.length < 4) return false;
+        return cardWords.some(w => w[0] === word[0] && w.length >= word.length && swappedPair(word, w.slice(0, word.length)));
+      }
       const allowed = word.length >= 8 ? 2 : 1;
       return cardWords.filter(w => anchored || w[0] === word[0]).some(w =>
         (Math.abs(w.length - word.length) <= allowed && editDistance(word, w) <= allowed) ||
-        (w.length > word.length && editDistance(word, w.slice(0, word.length)) <= allowed));
+        (w.length > word.length && editDistance(word, w.slice(0, word.length)) <= allowed) ||
+        (w.length >= word.length && swappedPair(word, w.slice(0, word.length))));
     }
 
     function widerMatches(search, hospitalId) {
