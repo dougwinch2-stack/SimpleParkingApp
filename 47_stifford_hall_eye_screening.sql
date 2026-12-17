@@ -4,17 +4,18 @@
 -- North Stifford, Grays RM16 5UE, to "Clinics & Surgeries".
 -- Pin from Doug (17 Dec 2026): the hotel's side door, signed
 -- "Through to Stifford Suite Conference Centre".
--- The job's postcode pin lands on a house on High Road, so the warning says to use this app.
+-- The job's own Map / Navigate pin (51.499467, 0.310462) lands on a house on High Road,
+-- so the warning says to use this app's Navigate.
 -- Safe to run more than once.
 -- =====================================================================
 
 insert into parking_locations (hospital_id, name, latitude, longitude, driver_notes, active)
 select h.id, 'STIFFORD HALL (MERCURE THURROCK)', 51.5010643, 0.3139063,
-       '**WARNING** The job''s postcode (RM16 5UE) takes you to a house on High Road – use Navigate here instead|Park by the side door signed "Through to Stifford Suite Conference Centre"',
+       '**WARNING** The job''s Map / Navigate pin goes to a house on High Road, not the hotel – use Navigate here instead|Park by the side door signed "Through to Stifford Suite Conference Centre"',
        true
 from hospitals h
 where h.name = 'Clinics & Surgeries'
-on conflict (hospital_id, name) do nothing;
+on conflict (hospital_id, name) do update set driver_notes = excluded.driver_notes;
 
 insert into wards (hospital_id, name, floor, parking_location_id, notes, active)
 select h.id,
