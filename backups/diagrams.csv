@@ -14,3 +14,9 @@ id,hospital_id,name,file,sort_order
 13,7,"Outpatients L3",map-addenbrookes-op-level3.jpg,5
 14,7,Site,map-addenbrookes-site.jpg,1
 15,9,Site,map-guys-site.jpg,1
+16,10,"Floor 1",map-queens-floor1.jpg,3
+17,10,Ground,map-queens-ground.jpg,2
+18,10,Site,map-queens-site.jpg,1
+19,10,"Floors 2–4",map-queens-floors2-4.jpg,4
+20,11,Ground,map-kgh-ground.jpg,1
+21,11,"Floor 1",map-kgh-floor1.jpg,2
