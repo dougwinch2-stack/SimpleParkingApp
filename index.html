@@ -582,9 +582,29 @@
     /* Exact search, but spaces, dashes, apostrophes, commas and brackets don't count:
        "cardio thoracic" finds "Cardiothoracic", "castle point" finds "Castlepoint". */
     const squash = text => text.replace(/[\s\-–—'’,.()]+/g, "");
+    // Spaces and dashes don't count – but a match may only run across a gap in the card's
+    // text if it starts at a word, or the search has a gap there too.
+    // Stops "gyn" matching "cardioloGY Non-invasive".
+    const GAP = /[\s\-–—'’,.()]/;
+    function squashHas(text, search) {
+      const s = squash(search);
+      if (!s) return false;
+      const searchGaps = new Set();
+      let n = 0, sep = false;
+      for (const ch of search) { if (GAP.test(ch)) { sep = true; continue; } if (sep && n) searchGaps.add(n); sep = false; n += ch.length; }
+      let out = "", starts = new Set(), prev = true;
+      for (const ch of text) { if (GAP.test(ch)) { prev = true; continue; } if (prev) starts.add(out.length); out += ch; prev = false; }
+      for (let i = out.indexOf(s); i !== -1; i = out.indexOf(s, i + 1)) {
+        if (starts.has(i)) return true;
+        let ok = true;
+        for (let k = 1; k < s.length; k++) if (starts.has(i + k) && !searchGaps.has(k)) { ok = false; break; }
+        if (ok) return true;
+      }
+      return false;
+    }
     function searchMatches(item, search) {
       const text = [item.ward, item.floor, item.notes].join(" ").toLowerCase();
-      return text.includes(search) || squash(text).includes(squash(search));
+      return text.includes(search) || squashHas(text, search);
     }
 
     /* ---------- Wider search ----------
@@ -609,8 +629,8 @@
 
     // How well one typed word matches a card: 3 in the name, 2 elsewhere, 1 with a spelling slip, 0 not at all
     function wordScore(word, nameText, allText, cardWords, anchored) {
-      if (squash(nameText).includes(word)) return 3;
-      if (squash(allText).includes(word)) return 2;
+      if (squashHas(nameText, word)) return 3;
+      if (squashHas(allText, word)) return 2;
       return fuzzyHit(word, cardWords, anchored) ? 1 : 0;
     }
 
