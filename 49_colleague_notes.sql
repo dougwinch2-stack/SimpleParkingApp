@@ -23,6 +23,12 @@ where h.name = e.hospital and w.hospital_id = h.id and w.name = e.card
 
 drop table extra_lines;
 
+-- The DEXA card already said "Look for the DEXA scan door": keep only the new, longer line
+update wards w
+set notes = regexp_replace(w.notes, '\s*\|\s*Look for the DEXA scan door\s*(?=\|\s*Look for the DEXA scan door next to the lift)', '')
+from hospitals h
+where h.name = 'Basildon' and w.hospital_id = h.id and w.name = 'Osteoporosis Clinic (DEXA scan)';
+
 -- 3: Active Home Suite parks at the Tower Block Entrance
 update wards w
 set parking_location_id = p.id
