@@ -1,18 +1,19 @@
 -- =====================================================================
 -- Doug's Parking App · 49_colleague_notes.sql
--- Directions from a colleague's notes, checked with Doug (18 Dec 2026).
--- Only the bits Doug chose: Osteoporosis/DEXA lift direction, Neurology and
--- Haematology clinics on Basildon Outpatients, a Colorectal card, and the
--- Southend Active Home Suite settled as Windsor ward, Floor 6, Tower Block.
+-- Three small changes Doug chose (18 Dec 2026):
+--  1. Basildon Osteoporosis / DEXA card: "Look for the DEXA scan door next to the lift"
+--  2. Basildon Gynaecology Outpatients: "Also Colorectal Clinic"
+--  3. Southend Active Home Suite: park at the Tower Block Entrance (Windsor ward, Floor 6);
+--     the "to confirm" parking spot is switched off.
 -- Safe to run more than once.
 -- =====================================================================
 
--- 1. Extra lines on existing cards (added only if not already there)
+-- 1 and 2: add one line to each card (only if not already there)
 drop table if exists extra_lines;
 create temp table extra_lines (hospital text, card text, line text);
 insert into extra_lines values
-  ('Basildon', 'Osteoporosis Clinic (DEXA scan)', 'Level D – just to the right outside the lift'),
-  ('Basildon', 'Outpatients', 'Neurology and Haematology (room 14) clinics are here');
+  ('Basildon', 'Osteoporosis Clinic (DEXA scan)', 'Look for the DEXA scan door next to the lift'),
+  ('Basildon', 'Gynaecology Outpatients', 'Also Colorectal Clinic');
 
 update wards w
 set notes = case when coalesce(w.notes, '') = '' then e.line else w.notes || '|' || e.line end
@@ -22,35 +23,23 @@ where h.name = e.hospital and w.hospital_id = h.id and w.name = e.card
 
 drop table extra_lines;
 
--- 2. Colorectal clinic: its own card, same place and parking as Gynaecology Outpatients
-insert into wards (hospital_id, name, floor, parking_location_id, notes, active)
-select g.hospital_id, 'Colorectal Clinic', g.floor, g.parking_location_id,
-       'In Gynaecology Outpatients (maternity / gynaecology area)', true
-from wards g
-join hospitals h on h.id = g.hospital_id
-where h.name = 'Basildon' and g.name = 'Gynaecology Outpatients'
-  and not exists (select 1 from wards w where w.hospital_id = g.hospital_id and w.name = 'Colorectal Clinic');
-
--- 3. Southend Active Home Suite: Windsor ward, Floor 6, Tower Block
+-- 3: Active Home Suite parks at the Tower Block Entrance
 update wards w
-set parking_location_id = p.id,
-    notes = case when w.notes like '%Floor 6, Tower Block%' then w.notes
-                 else 'Windsor ward, Floor 6, Tower Block|' || coalesce(w.notes, '') end
+set parking_location_id = p.id
 from hospitals h, parking_locations p
 where h.name = 'Southend' and w.hospital_id = h.id and w.name ilike 'Active home suite%'
   and p.hospital_id = h.id and p.name = 'TOWER BLOCK ENTRANCE';
 
--- the "to confirm" spot is no longer needed (switched off, not deleted)
 update parking_locations p set active = false
 from hospitals h
 where h.name = 'Southend' and p.hospital_id = h.id and p.name = 'ACTIVE HOME SUITE (TO CONFIRM)'
   and not exists (select 1 from wards w where w.parking_location_id = p.id and w.active);
 
--- Check: what changed
+-- Check: 3 rows
 select h.name as hospital, w.name as card, p.name as park_at, w.notes
 from wards w
 join hospitals h on h.id = w.hospital_id
 left join parking_locations p on p.id = w.parking_location_id
-where (h.name = 'Basildon' and w.name in ('Osteoporosis Clinic (DEXA scan)', 'Outpatients', 'Colorectal Clinic'))
+where (h.name = 'Basildon' and w.name in ('Osteoporosis Clinic (DEXA scan)', 'Gynaecology Outpatients'))
    or (h.name = 'Southend' and w.name ilike 'Active home suite%')
 order by 1, 2;
