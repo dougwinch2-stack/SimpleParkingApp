@@ -45,7 +45,7 @@ id,hospital_id,name,latitude,longitude,driver_notes,preferred_approach,active,cr
 61,7,"ROSIE & BREAST UNIT",52.173216,0.139587,,,t,"2026-11-26 00:23:51.671607+00",
 62,7,"T & U WARDS",52.174841,0.138554,,,t,"2026-11-26 00:23:51.671607+00",
 63,7,"P & Q WARDS (SURGICAL HUB)",52.172480,0.138958,,,t,"2026-11-26 00:23:51.671607+00",
-65,3,"ACTIVE HOME SUITE (TO CONFIRM)",51.553622,0.689443,"**WARNING** Location to be confirmed – Windsor ward (Floor 6, Tower Block) or Floor 2, Prittlewell Building? If you know, please tell us using the speech-bubble button on this card",,t,"2026-12-01 13:37:36.922082+00",
+65,3,"ACTIVE HOME SUITE (TO CONFIRM)",51.553622,0.689443,"**WARNING** Location to be confirmed – Windsor ward (Floor 6, Tower Block) or Floor 2, Prittlewell Building? If you know, please tell us using the speech-bubble button on this card",,f,"2026-12-01 13:37:36.922082+00",
 66,9,"MAIN ENTRANCE (GREAT MAZE POND)",51.503174,-0.087479,"**WARNING** Do not use Talbot Yard, Beak Alley or Collingwood Street – not enough room for a big ambulance | Drop-off bays at the main entrance, off Great Maze Pond (SE1 9RT) | Congestion Charge zone",,t,"2026-12-05 21:21:14.576443+00","51.5009182,-0.0891124"
 67,10,"MAIN ENTRANCE",51.568203,0.180778,"Drop-off bays in front of the main entrance – patient transport parks here|Renal Entrance is right next to the main entrance|In from Rom Valley Way – no access by Oldchurch Road",,t,"2026-12-16 21:21:51.196835+00",
 68,10,"DISCHARGE LOUNGE (AMBULANCE BAY)",51.568854,0.180167,"**WARNING** Not confirmed yet – ambulance bay off Rom Valley Way, probably for the Inpatient Discharge Lounge|If you use it, please tell us with the feedback (i) button|If unsure, use the main entrance",,t,"2026-12-16 21:21:51.196835+00",
