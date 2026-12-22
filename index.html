@@ -610,7 +610,7 @@
     /* ---------- Wider search ----------
        Only offered when the normal search finds nothing. Every word typed must be found
        on the card (in any order); longer words may have a small spelling slip.
-       Looks in the chosen hospital first, then all hospitals; shows the closest few, best first. */
+       Only looks in the chosen hospital (or all hospitals if none is chosen); shows the closest few, best first. */
 
     const WIDER_MAX = 5;
     let lastWiderCount = null;      // how many the last wider search found (for the usage log)
@@ -683,18 +683,17 @@
     }
 
     function renderWider(search) {
-      // Look in the chosen hospital first; if nothing there, look everywhere
+      // Only look in the chosen hospital (all hospitals if none chosen)
       const chosen = hospitalFilter.value;
       let ranked = widerMatches(search, chosen);
       let place = chosen ? hospitalFilter.options[hospitalFilter.selectedIndex].textContent : "all hospitals";
-      if (!ranked.length && chosen) { ranked = widerMatches(search, ""); place = "all hospitals"; }
       lastWiderCount = ranked.length;
       const found = ranked.map(r => r.item);
       // Only call one "Best match" if it's clearly closer than the next
       const clearBest = ranked.length === 1 || (ranked.length > 1 && ranked[0].score > ranked[1].score);
       if (!found.length) {
-        summaryElement.textContent = "No match, and nothing close";
-        resultsElement.innerHTML = `<div class="empty">Nothing found for “${escapeHtml(search)}”.<br>
+        summaryElement.textContent = chosen ? `No match at ${place}` : "No match, and nothing close";
+        resultsElement.innerHTML = `<div class="empty">Nothing found for “${escapeHtml(search)}”${chosen ? ` at ${escapeHtml(place)}` : ""}.<br>
           If it should be here, tap <strong>Can't find a ward? Tell us</strong> below.</div>`;
         return;
       }
