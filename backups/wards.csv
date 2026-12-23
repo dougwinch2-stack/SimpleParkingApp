@@ -438,3 +438,6 @@ id,hospital_id,name,floor,parking_location_id,notes,active,created_at
 437,12,"Derwent Centre (mental health)",,,"Building 3 – a separate building|Mental health unit",t,"2026-12-17 13:01:38.362053+00"
 438,5,"Diabetic Eye Screening – Stifford Hall (Mercure Thurrock)",,85,"Diabetic eye screening clinic held in the Mercure Thurrock hotel (Stifford Hall)|North Stifford, Grays RM16 5UE|Go in through the side door to the Stifford Suite Conference Centre",t,"2026-12-17 14:44:42.588191+00"
 439,1,"Acute Kidney Unit (BAKU)",B,3,"New renal (kidney) ward, December 2026 – takes over from Elizabeth Fry ward|Joined to the main hospital by a new link corridor|Kidney inpatients, assessment, biopsies and line insertions",t,"2026-12-18 13:37:32.346698+00"
+440,3,"Heart and Chest Clinic (ECG)",1,17,"Floor 1, Hillborough Building|Cardiology clinic and ECG|Lift 13 in the Prittlewell Building|Floor 1: turn left out of the lift, up a slight slope – clinic ahead on the right|Call 0300 443 0114",t,"2026-12-22 19:08:33.259364+00"
+441,3,"X-ray / Echocardiogram (Echo)",1,18,"Floor 1, Tower Block",t,"2026-12-22 19:08:56.183847+00"
+442,3,"Histopathology (Fertility)",1,18,"Floor 1, Tower Block – near the Elective Admissions Lounge",t,"2026-12-22 19:08:56.183847+00"
